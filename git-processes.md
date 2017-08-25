@@ -55,3 +55,17 @@ the following is a bit more aggressive to do a similar thing - I can't really re
 ```
 git branch --merged | egrep -v "(^\*|master)" | xargs git branch -d
 ```
+
+# Moving changes between repos
+
+Save patch files to a 'patch' directory, for every commit since `revision`:
+
+`git format-patch -o patch revision`
+
+Apply patch file from the ones saved above, with 3-way merge if possible:
+
+`git am -3 path-to-old-patch/0001-patch-file-name.patch`
+
+and then commit.
+
+see also https://www.kernel.org/pub/software/scm/git/docs/git-format-patch.html and https://www.kernel.org/pub/software/scm/git/docs/git-am.html
