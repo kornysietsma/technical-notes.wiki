@@ -1,0 +1,57 @@
+## Working with a PR
+check out a branch
+```
+git checkout -b tt666-my-funky-branch
+```
+make changes, commit, push to the branch
+```
+git push --set-upstream origin tt666-my-funky-branch
+```
+
+then go to the gui to make a pr
+
+## Working with forks, where `origin` is the source of the fork
+clone the origin
+```
+git clone git@github.com:kornysietsma/foo.git
+cd foo
+```
+add a named remote to point to the fork (already forked on the web)
+```
+git remote add my-fork git@github.com:kornysietsma/foo.git
+git fetch my-fork
+```
+create a local branch, push to the fork
+```
+git checkout -b branch-name
+git push my-fork branch-name:branch-name
+```
+or if there's already a branch on the fork
+```
+git checkout branch-name
+git push my-fork
+```
+
+or you can set the origin permanently
+```
+git push --set-upstream my-fork branch-name
+```
+
+## updating the fork from origin
+```
+git checkout master
+git pull origin master
+git push my-fork
+```
+this won't update the branch though - that's another exercise.
+
+# Pruning old branches
+
+`git fetch -p` fetches and prunes any remote-tracking branches that no longer exist on the remote
+
+`git branch -r --merged origin/master` removes branches that have been merged
+
+the following is a bit more aggressive to do a similar thing - I can't really remember the difference
+```
+git branch --merged | egrep -v "(^\*|master)" | xargs git branch -d
+```

@@ -1,0 +1,86 @@
+Just because I like asciidoc, but I forget things
+
+== Asciidoc guides etc
+
+http://asciidoctor.org/docs/asciidoc-writers-guide/[Asciidoc Writers Guide]
+
+http://asciidoc.org/userguide.html[Asciidoc User Guide]
+
+http://asciidoctor.org/docs/user-manual/#terms-and-concepts[The AsciiDoctor manual]
+
+
+
+== Links
+
+Simple link: just use it: http://foo.com
+
+link to text: put the text after the url: `pass:[http://foo.com[foo]]` produces http://foo.com[foo]
+
+Links within the doc are "cross references":
+
+```
+The section <<Links>> describes how to render links
+
+Learn how to xref:unescaping-content[do unescaped content].
+```
+
+These can either be a section title (if it starts with upper case), or an explicit ID, created in a block preamble - see next bit
+
+== blocks
+Blocks can have all sorts of extra stuff:
+```
+.BlockTitle
+[[the block id]]
+[quote]
+----
+block contents
+----
+```
+
+== Table of contents
+
+This is a bit of a mess.  At the top of your page enable the toc macro:  (after the title/preamble if you have them)
+
+`pass:[:toc: macro]`
+
+Then where you want the contents:
+
+`pass:[toc::[]]`
+
+== unescaping content
+
+I'm mostly using this here!  You can use a backslash before formatting, but for blocks of stuff, just wrap it in `pass:[pass:[stuff]]` - note that actually here I'm using back-ticks to also make it preformatted, so the real asciidoc used is pass:[`pass:[stuff]`]
+
+== tables
+
+Tables are nice, but complex.  A simple sample:
+
+[cols="2,3", options="header"]
+|===
+| A Header width 2/5
+| Another header width 3/5
+
+| A cell
+>| another cell
+with more content
+right justified
+
+2+|note rows are based on cells divided by columns - you can span columns like this
+|===
+
+from:
+
+```
+[cols="2,3", options="header"]
+|===
+| A Header width 2/5
+| Another header width 3/5
+
+| A cell
+>| another cell
+with more content
+right justified
+
+2+|note rows are based on cells divided by columns - you can span columns like this
+|===
+```
