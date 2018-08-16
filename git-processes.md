@@ -5,10 +5,15 @@ git checkout -b tt666-my-funky-branch
 ```
 make changes, commit, push to the branch
 ```
-git push --set-upstream origin tt666-my-funky-branch
+git push -u origin tt666-my-funky-branch
 ```
+(or `--set-upstream`)
 
-then go to the gui to make a pr
+then go to the gui to make a pr, or use `hub`
+
+```
+hub pull-request
+```
 
 ## Working with forks, where `origin` is the source of the fork
 clone the origin
