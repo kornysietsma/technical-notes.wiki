@@ -15,6 +15,13 @@ then go to the gui to make a pr, or use `hub`
 hub pull-request
 ```
 
+### Updating when master changes
+```
+git fetch
+git rebase origin/master
+```
+See https://stackoverflow.com/questions/7200614/how-to-merge-remote-master-to-local-branch for a good summary of the options
+
 ## Working with forks, where `origin` is the source of the fork
 clone the origin
 ```
